@@ -783,3 +783,38 @@ footer {
     transition-duration: .01ms !important;
   }
 }
+
+
+
+.service-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 22px;
+  padding: 11px 16px;
+  border: 1px solid #142b3d;
+  border-radius: 8px;
+  background: transparent;
+  color: #142b3d;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.service-add:hover {
+  background: #142b3d;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.service-add.selected {
+  border-color: #35aa8b;
+  background: #e9f8f3;
+  color: #23876f;
+}
+
+.service-add.selected:hover {
+  background: #d8f2e9;
+  color: #176c58;
+}

@@ -1,0 +1,297 @@
+
+.service-cart {
+  position: relative;
+  z-index: 1000;
+}
+
+/* Botón flotante */
+
+.cart-trigger {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 50px;
+  background: #142b3d;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .2);
+  transition: transform .2s, background .2s;
+}
+
+.cart-trigger:hover {
+  transform: translateY(-3px);
+  background: #1d4058;
+}
+
+.cart-trigger svg {
+  width: 21px;
+  height: 21px;
+}
+
+.cart-trigger strong {
+  display: grid;
+  place-items: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 5px;
+  border-radius: 50%;
+  background: #42c7a5;
+  color: #102c35;
+  font-size: 12px;
+}
+
+/* Fondo */
+
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1002;
+  background: rgba(8, 20, 30, .45);
+  backdrop-filter: blur(3px);
+}
+
+/* Panel */
+
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1003;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100%);
+  height: 100dvh;
+  background: #fff;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, .12);
+  animation: cartSlideIn .25s ease;
+}
+
+@keyframes cartSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 30px 25px 24px;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.cart-eyebrow {
+  color: #39aa91;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.cart-header h3 {
+  margin: 10px 0 5px;
+  color: #142b3d;
+  font-size: 25px;
+}
+
+.cart-header p {
+  margin: 0;
+  color: #71808c;
+  font-size: 13px;
+}
+
+.cart-close {
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f4f5;
+  color: #142b3d;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.cart-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 25px;
+}
+
+.cart-count {
+  margin: 0 0 18px;
+  color: #7a8993;
+  font-size: 12px;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  border: 1px solid #e9eef0;
+  border-radius: 12px;
+}
+
+.cart-item-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #e9f8f3;
+  color: #269d80;
+  font-weight: 800;
+}
+
+.cart-item-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cart-item-info strong {
+  color: #142b3d;
+  font-size: 14px;
+}
+
+.cart-item-info span {
+  color: #89949d;
+  font-size: 11px;
+}
+
+.cart-remove {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #9aa5ac;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.cart-remove:hover {
+  background: #fff0f0;
+  color: #dc5555;
+}
+
+/* Carrito vacío */
+
+.cart-empty {
+  padding: 65px 15px;
+  text-align: center;
+}
+
+.cart-empty > span {
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 20px;
+  border-radius: 16px;
+  background: #eef7f5;
+  color: #36aa90;
+  font-size: 30px;
+}
+
+.cart-empty h4 {
+  margin: 0 0 10px;
+  color: #142b3d;
+  font-size: 17px;
+}
+
+.cart-empty p {
+  color: #7b8992;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cart-empty button {
+  margin-top: 12px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #142b3d;
+  color: white;
+  cursor: pointer;
+}
+
+/* Footer */
+
+.cart-footer {
+  padding: 22px 25px 28px;
+  border-top: 1px solid #edf0f2;
+}
+
+.cart-footer p {
+  margin: 0 0 15px;
+  color: #71808c;
+  font-size: 13px;
+}
+
+.cart-whatsapp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 18px;
+  border-radius: 10px;
+  background: #1eaa72;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s;
+}
+
+.cart-whatsapp:hover {
+  background: #168b5d;
+}
+
+.cart-whatsapp span {
+  font-size: 18px;
+}
+
+.cart-clear {
+  display: block;
+  margin: 15px auto 0;
+  border: none;
+  background: transparent;
+  color: #a1aab0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cart-clear:hover {
+  color: #d64c4c;
+}
+
+@media (max-width: 600px) {
+  .cart-trigger {
+    right: 16px;
+    bottom: 18px;
+    padding: 13px 17px;
+  }
+
+  .cart-panel {
+    width: 100%;
+  }
+}
